@@ -15,3 +15,6 @@
 # Third-party LLVM test-suite source files
 /third_party/llvm-test-suite/
 asan_test
+
+# Python virtual environment
+.venv/

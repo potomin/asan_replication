@@ -1,6 +1,6 @@
 # AddressSanitizer — Partial Reproduction
 
-Updated 22 November 2026. Member 1 — Wang Yihan (王一涵), 1240012912.
+Updated 2 December 2026. Member 1 — Wang Yihan (王一涵), 1240012912.
 
 ## Project and final scope
 
@@ -117,27 +117,27 @@ For future collections, save actual OS/CPU/RAM details, compiler/runtime version
 
 ## Formal runtime results
 
-Reviewed data are [formal_runs.csv](formal_runs.csv) and [formal_logs.zip](formal_logs.zip), committed in repository snapshot `94f6473023d92bc1be71cdfe07589e7e679d7e9b`.
+Reviewed data are [results/formal/formal_runs.csv](results/formal/formal_runs.csv) and [results/formal/formal_logs/](results/formal/formal_logs/).
 
 The CSV contains 72 rows describing 36 executions. Each execution has a time row and a supplementary RSS row. Six executions are warm-ups and 30 are measured runs, forming five valid pairs for each program. Corresponding stdout, stderr, exit, diff and metrics files were cross-checked against the CSV. All recorded outputs match the references, exits are 0, stderr files are empty, and metric values agree.
 
 | Program | Valid pairs | Baseline seconds, mean ± SD | ASan seconds, mean ± SD | Paired ratio, mean ± SD | Overhead |
 | --- | ---: | --- | --- | --- | ---: |
-| ary3 | 5 | 0.322 ± 0.004 | 2.152 ± 0.013 | 6.684 ± 0.086 | 568.41% |
-| heapsort | 5 | 1.444 ± 0.009 | 2.180 ± 0.012 | 1.510 ± 0.011 | 50.97% |
-| matrix | 5 | 0.524 ± 0.009 | 1.642 ± 0.011 | 3.134 ± 0.065 | 213.44% |
+| ary3 | 5 | 0.318 ± 0.032 | 0.950 ± 0.040 | 3.002 ± 0.182 | 200.17% |
+| heapsort | 5 | 3.570 ± 0.466 | 4.154 ± 0.463 | 1.178 ± 0.190 | 17.81% |
+| matrix | 5 | 1.676 ± 0.425 | 4.140 ± 0.096 | 2.566 ± 0.474 | 156.62% |
 
 For each program, let `r_i = ASan_time_i / baseline_time_i`. The displayed ratio is the arithmetic mean of the five paired ratios. Overhead is `100 × (mean(r) − 1)`. All SD values use the sample denominator `n − 1`. Pairing uses program, pair ID and attempt. Times are seconds and ratios are dimensionless.
 
-For an analysis of the script's CSV, select `claim_id=C1`, `measurement_kind=time`, `phase=measured`, `valid=true`, and `pair_valid=true`. CSV absolute paths identify the producer's machine. Locate the corresponding archived log by its basename under `formal_logs/` in the ZIP.
+For an analysis of the script's CSV, select `claim_id=C1`, `measurement_kind=time`, `phase=measured`, `valid=true`, and `pair_valid=true`. CSV absolute paths identify the producer's machine. Locate the corresponding archived log by its basename under `results/formal/formal_logs/`.
 
 ### Supplementary resident memory
 
 | Program | Baseline Max RSS, KiB, mean ± SD | ASan Max RSS, KiB, mean ± SD |
 | --- | --- | --- |
-| ary3 | 14031.2 ± 30.6 | 18725.6 ± 30.8 |
-| heapsort | 64804.8 ± 7.2 | 75796.8 ± 91.9 |
-| matrix | 2416.0 ± 43.4 | 5876.0 ± 57.2 |
+| ary3 | 13662.4 ± 8.8 | 18371.2 ± 237.1 |
+| heapsort | 64524.0 ± 38.5 | 75554.4 ± 60.7 |
+| matrix | 2037.6 ± 57.5 | 5540.0 ± 72.9 |
 
 These values summarize the five measured RSS observations per variant. VmPeak fields are empty. Virtual address-space reservations and resident-memory use describe different quantities. Table 1's VmPeak increase remains unevaluated in this project.
 
@@ -186,7 +186,7 @@ Shadow checks, access patterns, compiler transformations and runtime behavior ma
 | `WORKLOAD_HANDOFF.md` | Source handoff and program inputs |
 | `environment.md` | Contributed WSL setup and validation records |
 | `scripts/run_benchmark.sh` | Formal collection entry point |
-| `formal_runs.csv`, `formal_logs.zip` | Uploaded measured data and raw logs |
+| `results/formal/formal_runs.csv`, `results/formal/formal_logs/` | Final formal experiment data and 180 raw log files |
 | `ASan_Benchmark_and_Logging_Templates_Member3_Final.xlsx` | Current named workbook/template; numerical results here are recalculated from CSV |
 | `expected/`, `results/check/`, `results/smoke/` | References, validation and smoke records |
 | `demo_results/`, `extension_plan.md` | Codespaces functional demonstration records and plan |
@@ -195,7 +195,7 @@ Shadow checks, access patterns, compiler transformations and runtime behavior ma
 | Member | Responsibility |
 | --- | --- |
 | 1 — 王一涵 | Paper interpretation, final scope, workload selection, paper-to-experiment comparison and result discussion |
-| 2 — 蔡湘敏 | Environment configuration, test-code checks, diagnostic validation and environment/run records |
+| 2 — 蔡湘敏 (1240007751) | Environment configuration, test-code checks, diagnostic validation and environment/run records |
 | 3 — 郭奕帆 | Formal experiment collection, raw logs, data tables and initial analysis |
 | 4 — 陈婉仪 | Extension/demonstration experiments and repository integration |
 
